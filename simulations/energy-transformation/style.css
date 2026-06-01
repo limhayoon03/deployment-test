@@ -1,0 +1,199 @@
+:root {
+    --primary-color: #004d71;
+    --secondary-color: #f9a825;
+    --pe-color: #4caf50;
+    --ke-color: #2196f3;
+    --thermal-color: #f44336;
+    --bg-light: #f4f7f6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-light);
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.simulation-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    grid-template-rows: 400px auto;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.canvas-area {
+    background-color: #e3f2fd;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+#simulation-world {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.physics-object {
+    width: 40px;
+    height: 40px;
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#ground {
+    width: 100%;
+    height: 10px;
+    background-color: #5d4037;
+    position: absolute;
+    bottom: 0;
+}
+
+.controls-area {
+    padding: 10px;
+    border-left: 1px solid #eee;
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+#btn-start {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#btn-reset {
+    background-color: #9e9e9e;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.energy-data-area {
+    grid-column: 2;
+    padding: 10px;
+}
+
+.energy-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-container label {
+    width: 50px;
+    margin: 0;
+}
+
+.bar-bg {
+    flex-grow: 1;
+    height: 20px;
+    background-color: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.pe-color { background-color: var(--pe-color); }
+.ke-color { background-color: var(--ke-color); }
+.thermal-color { background-color: var(--thermal-color); }
+
+.total-energy {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.explanation {
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .simulation-container {
+        grid-template-columns: 1fr;
+    }
+    .energy-data-area {
+        grid-column: 1;
+    }
+}
